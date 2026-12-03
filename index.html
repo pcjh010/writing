@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>〈放學後，遇見不一樣的自己〉互動寫作審題室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #FFFBF5;
+      color: #3D2C2E;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 觸控優化：消除點擊延遲 */
+    button, label, .touch-target {
+      touch-action: manipulation;
+    }
+
+    /* 互動螢光筆樣式 */
+    .hl-btn {
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline;
+      line-height: 2;
+      font-weight: 500;
+    }
+    .hl-red {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border-bottom: 2px solid #EF4444;
+    }
+    .hl-red:hover, .hl-red.active {
+      background-color: #EF4444;
+      color: #FFFFFF;
+    }
+    .hl-amber {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 2px solid #F59E0B;
+    }
+    .hl-amber:hover, .hl-amber.active {
+      background-color: #F59E0B;
+      color: #FFFFFF;
+    }
+    .hl-emerald {
+      background-color: #D1FAE5;
+      color: #065F46;
+      border-bottom: 2px solid #10B981;
+    }
+    .hl-emerald:hover, .hl-emerald.active {
+      background-color: #10B981;
+      color: #FFFFFF;
+    }
+    .hl-indigo {
+      background-color: #E0E7FF;
+      color: #3730A3;
+      border-bottom: 2px solid #6366F1;
+    }
+    .hl-indigo:hover, .hl-indigo.active {
+      background-color: #6366F1;
+      color: #FFFFFF;
+    }
+
+    /* 淡入動畫 */
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 隱藏捲軸但保留滑動功能（手機版導覽列） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部夕陽主題橫幅 -->
+  <header class="bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-block bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-medium px-3 py-1 rounded-full mb-2">
+            國中國文寫作互動教室
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-wide">
+            放學後，遇見不一樣的自己
+          </h1>
+          <p class="text-orange-50 text-sm sm:text-base mt-1">
+            拆解審題盲點 × 區隔「善用瑣碎時間」 × 打造六級分反差架構
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 響應式分頁導覽列 -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-2 sm:px-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 py-2" role="tablist">
+        <button onclick="switchTab('diagnose')" id="nav-diagnose"
+          class="tab-btn min-h-[44px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition-all bg-orange-500 text-white shadow-sm">
+          1. 審題雷區診斷
+        </button>
+        <button onclick="switchTab('contrast')" id="nav-contrast"
+          class="tab-btn min-h-[44px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition-all text-stone-600 hover:bg-orange-50">
+          2. 反差變身機
+        </button>
+        <button onclick="switchTab('structure')" id="nav-structure"
+          class="tab-btn min-h-[44px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition-all text-stone-600 hover:bg-orange-50">
+          3. 四段解題鷹架
+        </button>
+        <button onclick="switchTab('checklist')" id="nav-checklist"
+          class="tab-btn min-h-[44px] px-3 py-2 rounded-xl text-sm sm:text-base font-bold transition-all text-stone-600 hover:bg-orange-50">
+          4. 扣題自檢表
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- ==================== 關卡一：審題雷區診斷 ==================== -->
+    <section id="tab-diagnose" class="tab-panel fade-in space-y-6">
+
+      <!-- 原題互動螢光筆區塊 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-orange-800 flex items-center gap-2">
+            <span>📌</span> 原題全文拆解（點選彩色字句看審題秘訣）
+          </h2>
+          <button onclick="toggleAllNotes()" id="btn-toggle-notes"
+            class="min-h-[44px] px-4 py-2 text-sm font-bold rounded-xl bg-orange-100 text-orange-800 hover:bg-orange-200 transition">
+            展開完整審題筆記總覽
+          </button>
+        </div>
+
+        <!-- 模擬考卷框 -->
+        <div class="bg-stone-50 border-2 border-dashed border-orange-300 rounded-xl p-4 sm:p-6 text-base sm:text-lg leading-relaxed text-stone-800 space-y-3">
+          <p><strong class="text-stone-900">【題目】：</strong>
+            <span class="hl-btn hl-red" onclick="showHighlightNote('core', this)">放學後，遇見不一樣的自己</span>
+          </p>
+          <p><strong class="text-stone-900">【說明】：</strong>
+            <span class="hl-btn hl-indigo" onclick="showHighlightNote('texts', this)">閱讀「愛蓮說」，也閱讀「生命中的碎珠」</span>，兩篇文字告訴我們在日復一日的生活中，找到心靈契合的事，也珍惜自己的時間，讓平凡的日常過的有滋有味。
+            <span class="hl-btn hl-red" onclick="showHighlightNote('core', this)">換自己找到不一樣的自己。</span>
+            就每天的放學後，
+            <span class="hl-btn hl-emerald" onclick="showHighlightNote('clues', this)">如何保留屬於自己的小天地，有什麼志趣相依呢？有志同道合的朋友相伴嗎？</span>
+            <span class="hl-btn hl-amber" onclick="showHighlightNote('trap', this)">又如何善用瑣碎的時光？</span>
+            娓娓道來……。
+          </p>
+          <p><strong class="text-stone-900">【注意】：</strong>
+            <span class="hl-btn hl-indigo" onclick="showHighlightNote('rule', this)">可不必抄題，必須分段。</span>
+          </p>
+        </div>
+
+        <!-- 點擊後即時跳出的審題解析卡 -->
+        <div id="highlight-feedback" class="mt-4 p-4 rounded-xl bg-orange-50 border border-orange-200 text-stone-700 text-sm sm:text-base">
+          👆 試著點選上方題目中<strong class="text-red-700">紅底</strong>、<strong class="text-amber-700">黃底</strong>、<strong class="text-emerald-700">綠底</strong>或<strong class="text-indigo-700">藍底</strong>的關鍵字句，看看閱卷老師藏了哪些提示與陷阱！
+        </div>
+
+        <!-- 一鍵展開的全部筆記 -->
+        <div id="all-notes-box" class="hidden mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 fade-in">
+          <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+            <h3 class="font-bold text-red-800 mb-1">🎯 核心題眼（紅底）</h3>
+            <p class="text-sm text-stone-700">本題真正的主角是<strong>「不一樣的自己」</strong>！必須寫出「白天的我」與「放學後的我」之間的<strong>反差感</strong>，展現出真實、發光或平時看不見的另一面。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <h3 class="font-bold text-amber-800 mb-1">⚠️ 審題大陷阱（黃底）</h3>
+            <p class="text-sm text-stone-700">「又如何善用瑣碎的時光？」只是<strong>引導素材的其中一種切入方式</strong>，千萬不要把整篇寫成「等公車背單字、上廁所看公式」的時間管理論文！</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <h3 class="font-bold text-emerald-800 mb-1">💡 寫作素材線索（綠底）</h3>
+            <p class="text-sm text-stone-700">「小天地」、「志趣相依」、「志同道合的朋友」不需要全部寫完，<strong>挑 1～2 個最能讓你發亮的場景</strong>深入描寫細節即可。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200">
+            <h3 class="font-bold text-indigo-800 mb-1">📚 課文連結與格式（藍底）</h3>
+            <p class="text-sm text-stone-700">化用《愛蓮說》的「專注所愛」與《生命中的碎珠》的「珍惜片段時光」，但<strong>切忌生硬背誦課文</strong>。記得務必分段（建議四段）！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙題目核心對比卡片 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-bold text-orange-800 mb-2">
+          ⚖️ 終結審題盲點：兩大題目超級比一比
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 mb-4">
+          很多同學看到引導語裡的「生命中的碎珠」與「善用瑣碎時光」，就忍不住偏題了！請看清楚兩者的決定性差異：
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 左卡：本題 -->
+          <div class="rounded-2xl border-2 border-orange-400 bg-gradient-to-b from-orange-50 to-white p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-bold">✅ 本次目標題目</span>
+              <span class="text-xs font-bold text-orange-700">主角：人的反差</span>
+            </div>
+            <h3 class="text-lg font-black text-stone-900 mb-3">〈放學後，遇見不一樣的自己〉</h3>
+            <ul class="space-y-2 text-sm sm:text-base text-stone-700">
+              <li><strong>• 核心重心：</strong>「人」的轉變與自我發現。</li>
+              <li><strong>• 必備元素：</strong>白天（校園）vs. 放學後（小天地）的鮮明對比。</li>
+              <li><strong>• 時間角色：</strong>「放學後」只是舞台背景，重點是在這段時光裡<strong>你變成了誰</strong>。</li>
+              <li><strong>• 常見佳作：</strong>教室裡害羞沉默，放學後拿起吉他／畫筆／站上球場就自信發光。</li>
+            </ul>
+          </div>
+
+          <!-- 右卡：易混淆題 -->
+          <div class="rounded-2xl border-2 border-stone-300 bg-stone-50 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-stone-500 text-white text-xs font-bold">🚫 容易寫偏的題目</span>
+              <span class="text-xs font-bold text-stone-600">主角：時間效率</span>
+            </div>
+            <h3 class="text-lg font-black text-stone-700 mb-3">〈善用瑣碎時間〉</h3>
+            <ul class="space-y-2 text-sm sm:text-base text-stone-600">
+              <li><strong>• 核心重心：</strong>「時間管理」的技巧與效率。</li>
+              <li><strong>• 必備元素：</strong>零碎空檔的利用方法、積少成多的成果。</li>
+              <li><strong>• 時間角色：</strong>「時間」本身就是主角，強調不浪費分秒。</li>
+              <li><strong>• 偏題警訊：</strong>寫「等公車背 10 個單字、下課寫完數學作業、考前成績進步」→ <strong>只見分數，不見「不一樣的自己」</strong>！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 閱卷官實戰測驗 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-orange-800">🧐 閱卷官實戰：這些取材會不會偏題？</h2>
+            <p class="text-sm text-stone-600">判斷以下 4 位同學的構想，點擊選項看閱卷老師的評語！</p>
+          </div>
+          <div class="text-sm font-bold bg-orange-100 text-orange-800 px-3 py-1.5 rounded-full self-start sm:self-auto">
+            目前答對：<span id="quiz-score">0</span> / 4
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 關卡二：反差變身機 ==================== -->
+    <section id="tab-contrast" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-bold text-orange-800 mb-2">✨ 反差變身製造機</h2>
+        <p class="text-sm sm:text-base text-stone-600 mb-6">
+          想拿高分，先建立<strong>「白天 vs. 放學後」的反差感</strong>！點選下方標籤（或直接輸入自己的真實經驗），幫自己拼出強而有力的核心立意句。
+        </p>
+
+        <div class="space-y-6">
+          <!-- 步驟 1 -->
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <label class="block font-bold text-stone-800 mb-2">Step 1. 白天在學校裡的我，通常是什麼樣子？</label>
+            <div class="flex flex-wrap gap-2 mb-3" id="chips-day"></div>
+            <input type="text" id="input-day" oninput="updateThesis()"
+              placeholder="例如：總是安靜低頭抄筆記、怕說錯話的小透明"
+              class="w-full min-h-[44px] px-4 py-2 text-base rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+          </div>
+
+          <!-- 步驟 2 -->
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+            <label class="block font-bold text-amber-900 mb-2">Step 2. 放學後，我的「小天地」或「心靈契合的志趣」是什麼？</label>
+            <div class="flex flex-wrap gap-2 mb-3" id="chips-hobby"></div>
+            <input type="text" id="input-hobby" oninput="updateThesis()"
+              placeholder="例如：回到房間鋪開畫紙畫電繪、在夕陽下的籃球場和球友切磋"
+              class="w-full min-h-[44px] px-4 py-2 text-base rounded-xl border border-amber-300 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+          </div>
+
+          <!-- 步驟 3 -->
+          <div class="p-4 rounded-xl bg-orange-50/70 border border-orange-200">
+            <label class="block font-bold text-orange-900 mb-2">Step 3. 在那一刻，我遇見了怎樣「不一樣的自己」？</label>
+            <div class="flex flex-wrap gap-2 mb-3" id="chips-after"></div>
+            <input type="text" id="input-after" oninput="updateThesis()"
+              placeholder="例如：眼神發亮、敢於大膽揮灑創意的創作者"
+              class="w-full min-h-[44px] px-4 py-2 text-base rounded-xl border border-orange-300 focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white" />
+          </div>
+        </div>
+
+        <!-- 即時生成結果 -->
+        <div class="mt-6 p-5 rounded-2xl bg-gradient-to-r from-orange-100 to-amber-100 border-2 border-orange-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-bold text-orange-800">🌟 你的專屬核心立意句（可直接作為第一段結尾或主旨）</span>
+            <button onclick="copyThesis()"
+              class="min-h-[44px] px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold rounded-xl shadow-sm transition">
+              📋 複製這句立意
+            </button>
+          </div>
+          <p id="thesis-output" class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed bg-white/80 p-4 rounded-xl border border-orange-200">
+            白天的我，在教室裡總是安靜低頭抄筆記；但每當放學鐘聲響起，只要投入屬於自己的小天地，我就會卸下疲憊，遇見那個眼神發亮、充滿自信的自己。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 關卡三：四段解題鷹架 ==================== -->
+    <section id="tab-structure" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <h2 class="text-lg sm:text-xl font-bold text-orange-800 mb-2">📐 六級分四段解題鷹架</h2>
+        <p class="text-sm sm:text-base text-stone-600 mb-4">
+          掌握<strong>「起承轉合」</strong>的篇幅黃金比例，重點火力要集中在第三段「遇見不一樣的自己」！
+        </p>
+
+        <!-- 篇幅比例條（RWD 響應式） -->
+        <div class="mb-6">
+          <div class="flex h-8 rounded-xl overflow-hidden font-bold text-xs sm:text-sm text-white shadow-inner">
+            <div class="bg-amber-400 flex items-center justify-center" style="width: 15%">
+              <span class="hidden sm:inline">起 15%</span>
+              <span class="sm:hidden">起</span>
+            </div>
+            <div class="bg-orange-400 flex items-center justify-center" style="width: 25%">
+              <span class="hidden sm:inline">承 25%</span>
+              <span class="sm:hidden">承</span>
+            </div>
+            <div class="bg-rose-500 flex items-center justify-center" style="width: 40%">
+              <span class="hidden sm:inline">轉（核心細節）40%</span>
+              <span class="sm:hidden">轉 40%</span>
+            </div>
+            <div class="bg-indigo-500 flex items-center justify-center" style="width: 20%">
+              <span class="hidden sm:inline">合 20%</span>
+              <span class="sm:hidden">合</span>
+            </div>
+          </div>
+          <!-- 手機版簡潔圖例 -->
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-stone-600 sm:hidden">
+            <span><strong class="text-amber-600">■ 起 15%</strong> 破題對比</span>
+            <span><strong class="text-orange-600">■ 承 25%</strong> 小天地場景</span>
+            <span><strong class="text-rose-600">■ 轉 40%</strong> 具體事件與轉變</span>
+            <span><strong class="text-indigo-600">■ 合 20%</strong> 昇華回扣</span>
+          </div>
+        </div>
+
+        <!-- 四段卡片與大綱輸入 -->
+        <div class="space-y-4" id="scaffold-cards"></div>
+
+        <!-- 一鍵彙整複製大綱 -->
+        <div class="mt-6 pt-4 border-t border-orange-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <p class="text-sm text-stone-600">填完上方四段關鍵字後，點擊右側按鈕即可一鍵整理成完整寫作大綱！</p>
+          <button onclick="copyOutline()"
+            class="min-h-[44px] px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl shadow-sm transition">
+            📄 一鍵彙整並複製我的大綱
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 關卡四：扣題自檢表 ==================== -->
+    <section id="tab-checklist" class="tab-panel hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-orange-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-orange-800">✅ 交卷前：扣題與高分自檢表</h2>
+            <p class="text-sm text-stone-600">動筆前或寫完初稿後，逐一勾選確認，避開所有扣分地雷！</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-stone-500 block">扣題指數</span>
+            <span id="check-percent" class="text-2xl font-black text-orange-600">0%</span>
+          </div>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden mb-5">
+          <div id="check-bar" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- 自檢清單容器 -->
+        <div id="checklist-items" class="space-y-3"></div>
+
+        <!-- 動態回饋盒 -->
+        <div id="check-feedback" class="mt-5 p-4 rounded-xl bg-stone-100 text-stone-700 font-medium text-sm sm:text-base">
+          點選上方檢查項目，測試你的作文準備度！
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-stone-100 border-t border-stone-200 py-4 text-center text-xs sm:text-sm text-stone-500">
+    國中國文寫作互動教學網頁｜〈放學後，遇見不一樣的自己〉審題與架構指引
+  </footer>
+
+  <!-- 複製成功提示框 (Toast) -->
+  <div id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900/90 text-white px-5 py-3 rounded-full text-sm font-bold shadow-lg transition-opacity">
+    已複製到剪貼簿！
+  </div>
+
+  <!-- ==================== 互動腳本 ==================== -->
+  <script>
+    // ---------- 1. 分頁切換 ----------
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(b => {
+        b.classList.remove('bg-orange-500', 'text-white', 'shadow-sm');
+        b.classList.add('text-stone-600', 'hover:bg-orange-50');
+      });
+
+      const activeBtn = document.getElementById('nav-' + tabName);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-stone-600', 'hover:bg-orange-50');
+        activeBtn.classList.add('bg-orange-500', 'text-white', 'shadow-sm');
+      }
+
+      // 手機版切換分頁時平順捲回導覽列上方
+      if (window.innerWidth < 768) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ---------- 2. 原題螢光筆拆解 ----------
+    const highlightData = {
+      core: {
+        title: '🎯 核心題眼：必須寫出「反差」與「轉變」',
+        text: '題目重點在「不一樣的自己」。請先簡短交代白天在學校的狀態（如緊繃、內向、按部就班），再對比放學後投入志趣時，自己展現出哪些平時少見的特質（如專注、熱情、領導力或溫柔）。',
+        style: 'bg-red-50 border-red-300 text-red-900'
+      },
+      trap: {
+        title: '⚠️ 審題最大陷阱：別寫成〈善用瑣碎時間〉！',
+        text: '「又如何善用瑣碎的時光？」只是引導你取材的角度之一。如果你整篇都在寫「等車背英文單字、抓緊十分鐘寫數學題」，就只見讀書效率，完全看不見「不一樣的自己」喔！',
+        style: 'bg-amber-50 border-amber-300 text-amber-900'
+      },
+      clues: {
+        title: '💡 素材寶庫：不必貪心，挑 1～2 個深寫即可',
+        text: '「小天地」（房間書桌、公園、社團教室）、「志趣」（畫畫、音樂、球類、烹飪、閱讀）或「志同道合的朋友」，選一個最讓你眼睛發亮的場景，加入感官細節（聲音、光影、動作）就能寫得非常動人。',
+        style: 'bg-emerald-50 border-emerald-300 text-emerald-900'
+      },
+      texts: {
+        title: '📚 課文精神化用：神似而非死背',
+        text: '《愛蓮說》代表「找到心靈契合的專注熱愛」，《生命中的碎珠》代表「把零碎平凡的時光串成發光的記憶」。融入文章精神即可，千萬不要生硬寫出「正如周敦頤所說……」。',
+        style: 'bg-indigo-50 border-indigo-300 text-indigo-900'
+      },
+      rule: {
+        title: '📝 基本格式鐵則：務必分段！',
+        text: '「可不必抄題」幫你省下時間，「必須分段」則是基本扣分線！建議穩穩寫出四段（起、承、轉、合），段落分明、視覺清爽最受閱卷老師青睞。',
+        style: 'bg-indigo-50 border-indigo-300 text-indigo-900'
+      }
+    };
+
+    function showHighlightNote(key, el) {
+      document.querySelectorAll('.hl-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const data = highlightData[key];
+      const box = document.getElementById('highlight-feedback');
+      if (!data || !box) return;
+
+      box.className = 'mt-4 p-4 rounded-xl border text-sm sm:text-base fade-in ' + data.style;
+      box.innerHTML = `<div class="font-bold mb-1">${data.title}</div><div>${data.text}</div>`;
+    }
+
+    function toggleAllNotes() {
+      const box = document.getElementById('all-notes-box');
+      const btn = document.getElementById('btn-toggle-notes');
+      if (!box || !btn) return;
+      const isHidden = box.classList.toggle('hidden');
+      btn.textContent = isHidden ? '展開完整審題筆記總覽' : '收合審題筆記總覽';
+    }
+
+    // ---------- 3. 閱卷官實戰測驗 ----------
+    const quizList = [
+      {
+        q: '【案例 A】小傑寫：放學後我總是先去補習班，回家吃晚餐、寫完國英數作業、洗澡睡覺，覺得國中生好累，但還是要撐下去。',
+        options: ['很寫實，符合題意', '偏題地雷：流於流水帳，沒寫出「不一樣的自己」'],
+        answer: 1,
+        explain: '這是最常見的「流水帳地雷」！整篇只有行程表，沒有專屬小天地，也沒有呈現與白天不同的自我面貌，容易落入三級分。'
+      },
+      {
+        q: '【案例 B】小晴寫：我學《生命中的碎珠》，放學等公車 15 分鐘背 10 個單字，排隊買飯時默背歷史年表，段考因此進步五名。',
+        options: ['完全扣題，超棒！', '偏題地雷：寫成〈善用瑣碎時間〉，缺少「人的反差」'],
+        answer: 1,
+        explain: '抓到了！這就是掉進引導語陷阱的經典例子。她把主角寫成了「讀書效率」，白天在讀書、放學還是在讀書，沒有遇見「不一樣的自己」。'
+      },
+      {
+        q: '【案例 C】阿哲寫：我在班上總是害羞不敢發言，但放學後走進吉他社教室，手指撥動琴弦的那一刻，我和夥伴默契合奏，變得自信又大膽。',
+        options: ['精準扣題！有對比、有志趣、有同好', '太普通了，應該多寫一點讀書'],
+        answer: 0,
+        explain: '極佳取材！清楚做出「教室害羞 vs. 社團自信」的反差，又自然呼應了「志趣相依」與「志同道合的朋友」，非常容易衝上五～六級分。'
+      },
+      {
+        q: '【案例 D】小芸寫：放學搭公車回家的半小時，我會戴上耳機、拿出速寫本，把窗外夕陽和乘客的表情畫下來。平日按部就班的我，在這段碎光裡成了一位敏銳的觀察家。',
+        options: ['精準扣題！巧妙結合「碎光」與「不一樣的自己」', '不行，搭公車太日常了'],
+        answer: 0,
+        explain: '高段示範！她既善用了放學後的零碎時光（碎珠精神），又緊緊扣住「從按部就班的學生 → 敏銳觀察家」的身份反差，平凡卻極有韻味！'
+      }
+    ];
+
+    const quizAnswered = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = quizList.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-stone-200 bg-stone-50/70">
+          <p class="font-bold text-stone-800 text-sm sm:text-base mb-3">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <button onclick="answerQuiz(${idx}, ${oIdx})" id="q-${idx}-opt-${oIdx}"
+                class="min-h-[44px] text-left px-4 py-2.5 rounded-xl border border-stone-300 bg-white hover:bg-orange-50 text-sm font-medium transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="q-fb-${idx}" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      const item = quizList[qIdx];
+      const isCorrect = oIdx === item.answer;
+      quizAnswered[qIdx] = isCorrect;
+
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+        if (!btn) return;
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-900', 'border-red-400', 'bg-red-50', 'text-red-900');
+        if (idx === oIdx) {
+          btn.classList.add(
+            isCorrect ? 'border-emerald-500' : 'border-red-400',
+            isCorrect ? 'bg-emerald-50' : 'bg-red-50',
+            isCorrect ? 'text-emerald-900' : 'text-red-900'
+          );
+        }
+      });
+
+      const fb = document.getElementById(`q-fb-${qIdx}`);
+      if (fb) {
+        fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+        fb.classList.add(isCorrect ? 'bg-emerald-100' : 'bg-red-100', isCorrect ? 'text-emerald-900' : 'text-red-900');
+        fb.innerHTML = `<strong>${isCorrect ? '✅ 判斷正確！' : '❌ 再想想喔！'}</strong> ${item.explain}`;
+      }
+
+      const score = Object.values(quizAnswered).filter(Boolean).length;
+      const scoreEl = document.getElementById('quiz-score');
+      if (scoreEl) scoreEl.textContent = score;
+    }
+
+    // ---------- 4. 反差變身機 ----------
+    const chipPresets = {
+      day: ['安靜寡言的小透明', '被考卷追著跑的機器人', '按部就班的乖學生', '容易緊張怕犯錯的人'],
+      hobby: ['在夕陽球場上和球友揮汗切磋', '回到書桌前拿起畫筆沉浸創作', '戴上耳機在公車上寫作與觀察世界', '在廚房裡為自己煮一道熱騰騰的點心'],
+      after: ['眼神發亮、果斷自信的場上指揮官', '自由揮灑靈感的創作者', '內心平靜且敏銳的生活觀察家', '溫柔療癒自己的生活魔法師']
+    };
+
+    function renderChips() {
+      ['day', 'hobby', 'after'].forEach(type => {
+        const wrap = document.getElementById('chips-' + type);
+        if (!wrap) return;
+        wrap.innerHTML = chipPresets[type].map(text => `
+          <button type="button" onclick="selectChip('${type}', '${text}')"
+            class="min-h-[38px] px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-orange-300 text-stone-700 hover:bg-orange-500 hover:text-white transition">
+            + ${text}
+          </button>
+        `).join('');
+      });
+    }
+
+    function selectChip(type, text) {
+      const input = document.getElementById('input-' + type);
+      if (input) {
+        input.value = text;
+        updateThesis();
+      }
+    }
+
+    function updateThesis() {
+      const day = document.getElementById('input-day')?.value.trim() || '安靜低頭抄筆記的學生';
+      const hobby = document.getElementById('input-hobby')?.value.trim() || '投入屬於自己的小天地';
+      const after = document.getElementById('input-after')?.value.trim() || '眼神發亮、充滿自信的自己';
+      const out = document.getElementById('thesis-output');
+      if (out) {
+        out.textContent = `白天的我，在教室裡總是「${day}」；但每當放學鐘聲響起，只要「${hobby}」，我就會卸下拘束，遇見那個「${after}」。`;
+      }
+    }
+
+    function copyThesis() {
+      const text = document.getElementById('thesis-output')?.textContent || '';
+      copyToClipboard(text, '已複製你的專屬立意句！');
+    }
+
+    // ---------- 5. 四段解題鷹架 ----------
+    const scaffoldData = [
+      {
+        id: 'p1',
+        tag: '第一段｜起（約 15%）',
+        title: '放學鐘聲破題 × 白天與放學的反差',
+        color: 'border-amber-300 bg-amber-50/40',
+        tip: '簡短描寫白天校園的規律或緊繃，用「放學鐘聲」作為切換開關，自然帶出主題。',
+        example: '「噹——」放學鐘聲劃破教室的沉悶。白天的我，總像顆按部就班運轉的齒輪；唯有走出校門、踏入屬於自己的小天地，我才能卸下疲憊，遇見那個截然不同的自己。',
+        pitfall: '❌ 避雷：不要花一整段抱怨老師功課太多，點到為止即可。',
+        placeholder: '寫下你的開頭構想（例如：放學鐘聲響起，對比白天的自己……）'
+      },
+      {
+        id: 'p2',
+        tag: '第二段｜承（約 25%）',
+        title: '走進小天地 × 感官細節鋪陳',
+        color: 'border-orange-300 bg-orange-50/40',
+        tip: '介紹你的志趣、小天地或同好夥伴，善用視覺、聽覺、觸覺或動作描寫，讓畫面立體起來。',
+        example: '夕陽把籃球場染成橘紅色，球鞋摩擦地面的尖銳聲響此起彼落。換上球衣的我，不再是教室裡縮在角落的小透明，而是和志同道合的夥伴眼神交會、準備迎接挑戰的控球後衛。',
+        pitfall: '❌ 避雷：不要只寫「我放學很喜歡打球，覺得很開心」，要寫出畫面！',
+        placeholder: '寫下你的小天地場景、聲音、光影或一起相伴的朋友……'
+      },
+      {
+        id: 'p3',
+        tag: '第三段｜轉（約 40% 核心火力區）',
+        title: '一個具體小事件 × 遇見「不一樣的自己」',
+        color: 'border-rose-300 bg-rose-50/40',
+        tip: '寫一個印象深刻的片段（例如遇到卡關、堅持練習、突破自我或與夥伴合作的瞬間），明確點出自己展現了什麼不一樣的特質。',
+        example: '記得某次練球，我們落後五分、隊友士氣低迷。平日連上台報告都會發抖的我，竟下意識拍手喊出戰術、大聲鼓舞大家。當最後一球空心入網，我聽見自己急促的心跳，也驚訝於原來我體內藏著這份果斷與勇氣。',
+        pitfall: '❌ 避雷：切忌跳回「善用時間背單字」，焦點必須鎖定在你的成長與轉變！',
+        placeholder: '寫下一個具體的難忘瞬間，以及你發現自己哪裡不一樣了……'
+      },
+      {
+        id: 'p4',
+        tag: '第四段｜合（約 20%）',
+        title: '收束昇華 × 滋養平凡日常',
+        color: 'border-indigo-300 bg-indigo-50/40',
+        tip: '回扣題目與課文精神（如碎珠般珍貴的時光），說明這份放學後的力量如何讓日復一日的生活變得有滋有味。',
+        example: '放學後的時光或許瑣碎短暫，卻像串起日常的璀璨碎珠。因為保留了這一方志趣相依的小天地，我不僅遇見更耀眼的自己，也擁有了迎接明天挑戰的滿滿能量。',
+        pitfall: '❌ 避雷：不要生硬背誦「正如《愛蓮說》與《生命中的碎珠》所言……」。',
+        placeholder: '寫下你的結尾感悟（這段時光如何滋養你的生活？）'
+      }
+    ];
+
+    function renderScaffold() {
+      const container = document.getElementById('scaffold-cards');
+      if (!container) return;
+      container.innerHTML = scaffoldData.map(p => `
+        <div class="rounded-2xl border-2 ${p.color} p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-black uppercase tracking-wider text-orange-700">${p.tag}</span>
+              <h3 class="text-base sm:text-lg font-bold text-stone-900">${p.title}</h3>
+            </div>
+            <button type="button" onclick="toggleExample('${p.id}')"
+              class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm font-bold text-stone-700 hover:bg-orange-100 transition self-start sm:self-auto">
+              👀 看六級分示範與避雷
+            </button>
+          </div>
+          <p class="text-sm text-stone-600">${p.tip}</p>
+
+          <div id="ex-${p.id}" class="hidden p-3.5 rounded-xl bg-white border border-orange-200 text-sm space-y-2 fade-in">
+            <p class="text-stone-800 leading-relaxed"><strong class="text-orange-700">✨ 示範句型：</strong>${p.example}</p>
+            <p class="text-rose-700 font-medium">${p.pitfall}</p>
+          </div>
+
+          <textarea id="outline-${p.id}" rows="2" placeholder="${p.placeholder}"
+            class="w-full p-3 text-base rounded-xl border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+        </div>
+      `).join('');
+    }
+
+    function toggleExample(id) {
+      const el = document.getElementById('ex-' + id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function copyOutline() {
+      const lines = scaffoldData.map(p => {
+        const val = document.getElementById('outline-' + p.id)?.value.trim() || '（尚未填寫）';
+        return `${p.tag} ${p.title}\n→ ${val}`;
+      });
+      const fullText = `【〈放學後，遇見不一樣的自己〉寫作大綱】\n\n` + lines.join('\n\n');
+      copyToClipboard(fullText, '已彙整並複製四段寫作大綱！');
+    }
+
+    // ---------- 6. 扣題自檢表 ----------
+    const checklistData = [
+      '我有清楚呈現「白天在學校的我」與「放學後的我」之間的反差感。',
+      '我的文章主角是「不一樣的自己」，沒有寫偏成「等公車背單字」的時間管理文。',
+      '我不是在寫「補習、吃飯、寫功課」的行程流水帳，而是聚焦在專屬小天地或志趣。',
+      '我在第二或第三段加入了具體的感官細節（聲音、光影、動作或對話）與一個難忘事件。',
+      '我自然融入了「珍惜時光／專注所愛」的精神，沒有生硬背誦《愛蓮說》或《生命中的碎珠》。',
+      '我有確實分段（至少三至四段），且字數充實、標點正確。'
+    ];
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      if (!container) return;
+      container.innerHTML = checklistData.map((text, i) => `
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-orange-50/60 cursor-pointer transition min-h-[44px]">
+          <input type="checkbox" onchange="updateChecklist()" class="check-item mt-1 w-5 h-5 accent-orange-500 rounded shrink-0" />
+          <span class="text-sm sm:text-base text-stone-800 leading-snug">${text}</span>
+        </label>
+      `).join('');
+    }
+
+    function updateChecklist() {
+      const items = document.querySelectorAll('.check-item');
+      const total = items.length;
+      const checked = Array.from(items).filter(c => c.checked).length;
+      const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+      const percentEl = document.getElementById('check-percent');
+      const barEl = document.getElementById('check-bar');
+      const fbEl = document.getElementById('check-feedback');
+
+      if (percentEl) percentEl.textContent = percent + '%';
+      if (barEl) barEl.style.width = percent + '%';
+
+      if (fbEl) {
+        if (percent === 100) {
+          fbEl.className = 'mt-5 p-4 rounded-xl bg-emerald-100 text-emerald-900 font-bold text-sm sm:text-base';
+          fbEl.textContent = '🎉 滿分準備！你的審題精準、反差鮮明，已經具備衝刺六級分的實力，放心下筆吧！';
+        } else if (percent >= 60) {
+          fbEl.className = 'mt-5 p-4 rounded-xl bg-amber-100 text-amber-900 font-medium text-sm sm:text-base';
+          fbEl.textContent = '👍 方向很正確！把還沒勾選的項目補齊，文章的亮點與層次會更上一層樓喔。';
+        } else {
+          fbEl.className = 'mt-5 p-4 rounded-xl bg-stone-100 text-stone-700 font-medium text-sm sm:text-base';
+          fbEl.textContent = '💪 繼續加油！可以回到「審題雷區診斷」或「反差變身機」再找找靈感。';
+        }
+      }
+    }
+
+    // ---------- 7. 共用複製提示 ----------
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => fallbackCopy(text, message));
+      } else {
+        fallbackCopy(text, message);
+      }
+    }
+
+    function fallbackCopy(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // ---------- 初始化 ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      renderChips();
+      renderScaffold();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
